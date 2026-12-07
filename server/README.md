@@ -32,7 +32,7 @@ otherwise: every controller shares both.
 | `mosquitto/hc.conf`, `mosquitto/sensors.acl` | broker config (no anonymous, per-user topic ACL); `hc.conf` is the whole broker's |
 | `db/schema.sql` | tables + views (ported from BigQuery), grants; safe to re-apply |
 | `ingest/sc_ingest.py` | MQTT → PostgreSQL; persistent session, acks only after commit |
-| `backup/sc-pg-backup.*` | nightly `pg_dump -Fc` to `/var/backups/sensors`, 14 days |
+| `backup/sc-pg-backup.*` | nightly `pg_dump -Fc` to `/var/backups/sensors`, 7 days |
 | `migrate/bq_export.py`, `migrate/import.sh` | one-off BigQuery history export/import (done 2026-09-11) |
 
 ## Operations

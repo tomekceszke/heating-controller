@@ -235,7 +235,7 @@ OTA server and UDP log server stay on {ota-host}.
 | `mosquitto` | :1883, no anonymous; shared by every controller: `install.sh` writes `/etc/mosquitto/{passwd.d/sensors,acl.d/sensors.acl}` and concatenates all fragments (never write `/etc/mosquitto/passwd` directly, it would drop the other users); users `sensors-controller` (write `sensors/+/temp/+`, `sensors/+/state`, rw `sensors/+/status`) and `sc-ingest` (read `sensors/#`, plus `heatronic/+/temp/+` from heatronic.acl: heatronic-controller reads the former hc-1 sensors); persistence on |
 | `postgresql` (17) | DB `sensors` (`heating` until 2026-10-19), UTF-8. Roles: `sc_ingest` (peer auth, INSERT), `sc_read` (password, SELECT, from {lan-subnet} — DataGrip, Grafana) |
 | `sc-ingest` | `server/ingest/sc_ingest.py` in `/opt/sc-server/venv`; persistent MQTT session + manual ack after DB commit → at-least-once; malformed messages logged and dropped |
-| `sc-pg-backup.timer` | nightly `pg_dump -Fc` to `/var/backups/sensors`, 14 days kept |
+| `sc-pg-backup.timer` | nightly `pg_dump -Fc` to `/var/backups/sensors`, 7 days kept |
 
 Schema (`server/db/schema.sql`): `temperature_raw(ts timestamptz, sensor_id, value, device)`, PK `(sensor_id, ts)`
 (dedups redeliveries), CHECK value −55..125 °C (`sc_ingest.py` drops anything outside first); `temperature_rejected`: the
